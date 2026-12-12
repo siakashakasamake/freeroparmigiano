@@ -237,6 +237,7 @@ window.OV_DEFAULT = {
     sottotitolo: "Hemp Farm · Piacenza",
     logo: "",
     logoConNome: true,
+    heroArte: { tipo: "sole", testoAnello: "", colore1: "giallo_acceso", colore2: "rosso_corallo", colore3: "viola", simbolo: "✦", foto: "", anello: true },
     titolo1: "Il benessere",
     titolo2: "della canapa,",
     titolo3: "scelto con cura.",
@@ -398,12 +399,15 @@ function unisci(base,dati){
 
 // ================= LOGIN =================
 function accedi(){
-  PWD=$('#pwd').value;if(!PWD){$('#loginErr').textContent='Inserisci la password';return}$('#loginErr').textContent='';
+  PWD=$('#pwd').value.trim();if(!PWD){$('#loginErr').textContent='Inserisci la password';return}$('#loginErr').textContent='';
   api('/api/contenuti?verifica=1',{method:'POST',body:'{}'}).then(entra).catch(function(err){
     if(err.status===401){$('#loginErr').textContent='Password errata';return}
-    // server non raggiungibile (anteprima): modalità prova con password demo
-    if(PWD==='demo'){DEMO=true;entra();return}
-    $('#loginErr').innerHTML='Il sito non è ancora online.<br>Per provare il pannello usa la password <b>demo</b>.';
+    // modalità prova SOLO nelle anteprime (file aperto dal computer o anteprima in chat), mai sul sito online
+    var anteprima=location.protocol==='file:'||location.origin==='null'||/claudeusercontent|claude\.ai/.test(location.hostname);
+    if(anteprima){DEMO=true;entra();return}
+    if(err.status===404)$('#loginErr').innerHTML='Le funzioni di Netlify non rispondono.<br>Controlla che su GitHub ci sia la cartella <b>netlify/functions</b> con i 3 file .mjs, poi rifai il deploy.';
+    else if(err.status===500)$('#loginErr').innerHTML=esc(err.message)+'<br>Aggiungi la variabile ADMIN_PASSWORD su Netlify e rifai il deploy.';
+    else $('#loginErr').textContent='Impossibile collegarsi al server: '+err.message;
   });
 }
 $('#entra').onclick=accedi;
@@ -551,6 +555,17 @@ function vGenerale(v){
   var b2=box('Prima schermata');
   b2.appendChild(campo(g,'titolo1','Titolo · prima riga'));b2.appendChild(campo(g,'titolo2','Titolo · seconda riga'));
   b2.appendChild(campo(g,'titolo3','Titolo · terza riga (in corsivo, colore dei dettagli)'));b2.appendChild(campo(g,'testo','Testo sotto il titolo','textarea'));v.appendChild(b2);
+  g.heroArte=Object.assign({tipo:'sole',testoAnello:'',colore1:'giallo_acceso',colore2:'rosso_corallo',colore3:'viola',simbolo:'✦',foto:'',anello:true},g.heroArte||{});
+  var A=g.heroArte,ba=box('Elemento grafico della prima schermata');
+  ba.appendChild(scelta(A,'tipo','Cosa mostrare a destra del titolo',{sole:'Sole di colori animato',foto:'Foto in un cerchio',foglia:'Foglia dorata disegnata',nessuno:'Niente'}));
+  if(A.tipo==='sole'){var gc=el('<div></div>');gc.appendChild(campoColore(A,'colore1','Colore 1 del sole'));gc.appendChild(campoColore(A,'colore2','Colore 2 del sole'));gc.appendChild(campoColore(A,'colore3','Colore 3 del sole'));ba.appendChild(gc)}
+  if(A.tipo==='foto')ba.appendChild(campoFoto(A,'foto','Foto nel cerchio (es. il murale o la vetrina)'));
+  if(A.tipo!=='nessuno'){
+    var sa=interruttore(A,'anello','Mostra l’anello di testo che gira',false,disegna);sa.style.margin='.4rem 0 1rem';ba.appendChild(sa);
+    if(A.anello!==false)ba.appendChild(campo(A,'testoAnello','Testo dell’anello','text','Lascia vuoto per usare nome, sottotitolo e indirizzo del negozio.'));
+    if(A.tipo!=='foto')ba.appendChild(campo(A,'simbolo','Simbolo al centro','text','Es. ✦ ✿ ☘ ★ oppure lascia vuoto.'));
+  }
+  v.appendChild(ba);
   var b3=box('WhatsApp');
   b3.appendChild(campo(g,'whatsapp','Numero WhatsApp','tel','Con il prefisso internazionale, senza + né spazi. Es. 393493129430'));
   b3.appendChild(campo(g,'messaggio','Messaggio già scritto quando il cliente apre la chat'));v.appendChild(b3);
