@@ -239,9 +239,9 @@ window.OV_DEFAULT = {
     logoConNome: true,
     heroArte: { tipo: "disco", disco: "", testoAnello: "", colore1: "giallo_acceso", colore2: "rosso_corallo", colore3: "viola", simbolo: "✦", foto: "", anello: true },
     titolo1: "Il benessere",
-    titolo2: "della canapa,",
-    titolo3: "scelto con cura.",
-    testo: "A Parma trovi prodotti selezionati a base di canapa e CBD e, soprattutto, qualcuno che ti spiega con calma e onestà cosa stai acquistando.",
+    titolo2: "scelto",
+    titolo3: "con cura.",
+    testo: "A Parma, da Famille Frero, trovi prodotti di qualità selezionati con cura.",
     telegram: "",
     instagram: "",
     testoTelegram: "Scrivici su Telegram",
@@ -557,7 +557,8 @@ function vGenerale(v){
   b2.appendChild(campo(g,'titolo3','Titolo · terza riga (in corsivo, colore dei dettagli)'));b2.appendChild(campo(g,'testo','Testo sotto il titolo','textarea'));v.appendChild(b2);
   g.heroArte=Object.assign({tipo:'disco',disco:'',testoAnello:'',colore1:'giallo_acceso',colore2:'rosso_corallo',colore3:'viola',simbolo:'✦',foto:'',anello:true},g.heroArte||{});
   var A=g.heroArte,ba=box('Elemento grafico della prima schermata');
-  ba.appendChild(scelta(A,'tipo','Cosa mostrare a destra del titolo',{disco:'Logo che gira come un disco in vinile',sole:'Sole di colori animato',foto:'Foto in un cerchio',foglia:'Foglia dorata disegnata',nessuno:'Niente'}));
+  if(A.tipo==='sole')A.tipo='disco';
+  ba.appendChild(scelta(A,'tipo','Cosa mostrare a destra del titolo',{disco:'Logo che gira come un disco in vinile',foto:'Foto in un cerchio',foglia:'Foglia dorata disegnata',nessuno:'Niente'}));
   if(A.tipo==='sole'){var gc=el('<div></div>');gc.appendChild(campoColore(A,'colore1','Colore 1 del sole'));gc.appendChild(campoColore(A,'colore2','Colore 2 del sole'));gc.appendChild(campoColore(A,'colore3','Colore 3 del sole'));ba.appendChild(gc)}
   if(A.tipo==='foto')ba.appendChild(campoFoto(A,'foto','Foto nel cerchio (es. il murale o la vetrina)'));
   if(A.tipo==='disco')ba.appendChild(campoFoto(A,'disco','Immagine sul disco (meglio PNG rotondo con sfondo trasparente). Lascia vuoto per il logo Famille Frero.'));

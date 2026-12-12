@@ -457,8 +457,8 @@ footer{background:var(--hero-2);color:rgba(244,238,225,.65);padding:90px 0 30px;
     <div class="core">✦</div>
   </div>
   <div class="wrap hero-content">
-    <h1><span class="line"><span data-t="titolo1">Il benessere</span></span><span class="line"><span data-t="titolo2">della canapa,</span></span><span class="line"><span><em data-t="titolo3">scelto con cura.</em></span></span></h1>
-    <p class="lead" data-t="testo">A Parma trovi prodotti selezionati a base di canapa e CBD e, soprattutto, qualcuno che ti spiega con calma e onestà cosa stai acquistando.</p>
+    <h1><span class="line"><span data-t="titolo1">Il benessere</span></span><span class="line"><span data-t="titolo2">scelto</span></span><span class="line"><span><em data-t="titolo3">con cura.</em></span></span></h1>
+    <p class="lead" data-t="testo">A Parma, da Famille Frero, trovi prodotti di qualità selezionati con cura.</p>
     <div class="cta" id="heroCta"></div>
   </div>
 </section>
@@ -503,9 +503,9 @@ window.OV_DEFAULT = {
     logoConNome: true,
     heroArte: { tipo: "disco", disco: "", testoAnello: "", colore1: "giallo_acceso", colore2: "rosso_corallo", colore3: "viola", simbolo: "✦", foto: "", anello: true },
     titolo1: "Il benessere",
-    titolo2: "della canapa,",
-    titolo3: "scelto con cura.",
-    testo: "A Parma trovi prodotti selezionati a base di canapa e CBD e, soprattutto, qualcuno che ti spiega con calma e onestà cosa stai acquistando.",
+    titolo2: "scelto",
+    titolo3: "con cura.",
+    testo: "A Parma, da Famille Frero, trovi prodotti di qualità selezionati con cura.",
     telegram: "",
     instagram: "",
     testoTelegram: "Scrivici su Telegram",
@@ -665,6 +665,7 @@ function render(C){
   document.title=g.nome+(g.sottotitolo?' · '+g.sottotitolo:'');
   if(!(g.scrittaFinale1||'').trim()&&!(g.scrittaFinale2||'').trim()){var pz=(g.nome||'').trim().split(/\s+/);g.scrittaFinale2=pz.length>1?pz.pop():'';g.scrittaFinale1=pz.join(' ')}
   $$('[data-t]').forEach(function(el){el.textContent=g[el.dataset.t]||''});
+  ['titolo1','titolo2','titolo3'].forEach(function(k){var e=$('[data-t="'+k+'"]');if(e){var l=e.closest('.line');if(l)l.style.display=(g[k]||'').trim()?'':'none'}});
   $$('[data-p]').forEach(function(el){el.textContent=ps[el.dataset.p]||''});
   if(!g.logo)g.logo='logo-famille-frero.webp';
   if(g.logo){
@@ -674,7 +675,7 @@ function render(C){
   }
   // elemento della prima schermata (gestito dal pannello)
   var A=g.heroArte||{},T=window.OV_TAVOLOZZA,art=$('#heroLeaf');
-  var tipo=A.tipo||'sole';art.style.display=tipo==='nessuno'?'none':'';
+  var tipo=A.tipo||'disco';if(tipo==='sole')tipo='disco';art.style.display=tipo==='nessuno'?'none':'';
   $$('.blob',art).forEach(function(b,i){b.style.display=tipo==='sole'?'':'none';var c=T[A['colore'+(i+1)]];if(c)b.style.background='radial-gradient(circle at '+['30% 30%','70% 40%','40% 75%'][i]+','+c.hex+',transparent 70%)'});
   $('.art-foglia',art).style.display=tipo==='foglia'?'':'none';
   var af=$('.art-foto',art);af.style.display=(tipo==='foto'&&A.foto)?'':'none';if(A.foto)af.style.backgroundImage='url("'+A.foto+'")';
