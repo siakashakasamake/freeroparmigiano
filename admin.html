@@ -235,9 +235,9 @@ window.OV_DEFAULT = {
   generale: {
     nome: "Famille Frero",
     sottotitolo: "Parma",
-    logo: "",
+    logo: "logo-famille-frero.webp",
     logoConNome: true,
-    heroArte: { tipo: "sole", testoAnello: "", colore1: "giallo_acceso", colore2: "rosso_corallo", colore3: "viola", simbolo: "✦", foto: "", anello: true },
+    heroArte: { tipo: "disco", disco: "", testoAnello: "", colore1: "giallo_acceso", colore2: "rosso_corallo", colore3: "viola", simbolo: "✦", foto: "", anello: true },
     titolo1: "Il benessere",
     titolo2: "della canapa,",
     titolo3: "scelto con cura.",
@@ -547,7 +547,7 @@ function vGenerale(v){
   var b1=box('Nome e logo');var gr=el('<div class="grid2"></div>');
   gr.appendChild(campo(g,'nome','Nome del negozio','text','Es. Famille Frero. Compare in alto a sinistra, nel titolo della scheda del browser e nell’anello che gira.'));gr.appendChild(campo(g,'sottotitolo','Sottotitolo sotto il nome','text','Es. Parma'));b1.appendChild(gr);
   var lg=campoFoto(g,'logo','Logo (meglio PNG con sfondo trasparente)');lg.querySelector('.thumb').style.backgroundSize='contain';lg.querySelector('.thumb').style.backgroundColor='var(--verde)';
-  if(!g.logo)lg.querySelector('.thumb').textContent='Foglia predefinita';
+  if(!g.logo)lg.querySelector('.thumb').textContent='Logo Famille Frero';
   b1.appendChild(lg);
   if(g.logo){var ln=interruttore(g,'logoConNome','Mostra nome e sottotitolo accanto al logo');b1.appendChild(ln)}
   b1.appendChild(el('<div class="help" style="font-size:.75rem;color:var(--muted);margin-top:.6rem">Senza logo caricato, il sito usa la foglia dorata. Il logo compare in alto nella prima schermata e nell’animazione di apertura.</div>'));
@@ -555,15 +555,16 @@ function vGenerale(v){
   var b2=box('Prima schermata');
   b2.appendChild(campo(g,'titolo1','Titolo · prima riga'));b2.appendChild(campo(g,'titolo2','Titolo · seconda riga'));
   b2.appendChild(campo(g,'titolo3','Titolo · terza riga (in corsivo, colore dei dettagli)'));b2.appendChild(campo(g,'testo','Testo sotto il titolo','textarea'));v.appendChild(b2);
-  g.heroArte=Object.assign({tipo:'sole',testoAnello:'',colore1:'giallo_acceso',colore2:'rosso_corallo',colore3:'viola',simbolo:'✦',foto:'',anello:true},g.heroArte||{});
+  g.heroArte=Object.assign({tipo:'disco',disco:'',testoAnello:'',colore1:'giallo_acceso',colore2:'rosso_corallo',colore3:'viola',simbolo:'✦',foto:'',anello:true},g.heroArte||{});
   var A=g.heroArte,ba=box('Elemento grafico della prima schermata');
-  ba.appendChild(scelta(A,'tipo','Cosa mostrare a destra del titolo',{sole:'Sole di colori animato',foto:'Foto in un cerchio',foglia:'Foglia dorata disegnata',nessuno:'Niente'}));
+  ba.appendChild(scelta(A,'tipo','Cosa mostrare a destra del titolo',{disco:'Logo che gira come un disco in vinile',sole:'Sole di colori animato',foto:'Foto in un cerchio',foglia:'Foglia dorata disegnata',nessuno:'Niente'}));
   if(A.tipo==='sole'){var gc=el('<div></div>');gc.appendChild(campoColore(A,'colore1','Colore 1 del sole'));gc.appendChild(campoColore(A,'colore2','Colore 2 del sole'));gc.appendChild(campoColore(A,'colore3','Colore 3 del sole'));ba.appendChild(gc)}
   if(A.tipo==='foto')ba.appendChild(campoFoto(A,'foto','Foto nel cerchio (es. il murale o la vetrina)'));
+  if(A.tipo==='disco')ba.appendChild(campoFoto(A,'disco','Immagine sul disco (meglio PNG rotondo con sfondo trasparente). Lascia vuoto per il logo Famille Frero.'));
   if(A.tipo!=='nessuno'){
     var sa=interruttore(A,'anello','Mostra l’anello di testo che gira',false,disegna);sa.style.margin='.4rem 0 1rem';ba.appendChild(sa);
     if(A.anello!==false)ba.appendChild(campo(A,'testoAnello','Testo dell’anello','text','Lascia vuoto per usare nome, sottotitolo e indirizzo del negozio.'));
-    if(A.tipo!=='foto')ba.appendChild(campo(A,'simbolo','Simbolo al centro','text','Es. ✦ ✿ ☘ ★ oppure lascia vuoto.'));
+    if(A.tipo!=='foto'&&A.tipo!=='disco')ba.appendChild(campo(A,'simbolo','Simbolo al centro','text','Es. ✦ ✿ ☘ ★ oppure lascia vuoto.'));
   }
   v.appendChild(ba);
   var b3=box('Telegram e Instagram');
