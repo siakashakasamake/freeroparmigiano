@@ -1,0 +1,8 @@
+{
+  "name": "oro-verde-hemp-farm",
+  "private": true,
+  "description": "Sito Oro Verde Hemp Farm con pannello di gestione",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
