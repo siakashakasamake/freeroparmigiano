@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Pannello · Oro Verde</title>
+<title>Pannello · Famille Frero</title>
 <meta name="theme-color" content="#0b2017">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,7 +196,7 @@ main{max-width:920px;margin:0 auto;padding:1.6rem 1.1rem 6rem}
   <header class="top">
     <div class="brand">
       <svg width="32" height="32" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="#c9a54a" stroke-width="2"/><path d="M32 50V22M32 30c-4-6-11-8-15-7 1 6 7 11 15 11M32 30c4-6 11-8 15-7-1 6-7 11-15 11M32 40c-5-3-11-3-14-1 3 4 9 5 14 3M32 40c5-3 11-3 14-1-3 4-9 5-14 3" stroke="#c9a54a" stroke-width="2.2" stroke-linecap="round"/></svg>
-      <div><b>Oro Verde</b><small>Pannello</small></div>
+      <div><b>Famille Frero</b><small>Pannello</small></div>
     </div>
     <span class="stato" id="stato">Tutto salvato</span>
     <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">↗ <span>Vedi sito</span></a>
@@ -229,28 +229,28 @@ main{max-width:920px;margin:0 auto;padding:1.6rem 1.1rem 6rem}
 
 <script>
 /* ===== CONTENUTI DI PARTENZA E COLORI ===== */
-/* Contenuti di partenza del sito Oro Verde Hemp Farm.
+/* Contenuti di partenza del sito Famille Frero · Parma.
    Vengono usati solo finché dal pannello non si salva la prima volta. */
 window.OV_DEFAULT = {
   generale: {
-    nome: "Oro Verde",
-    sottotitolo: "Hemp Farm · Piacenza",
+    nome: "Famille Frero",
+    sottotitolo: "Parma",
     logo: "",
     logoConNome: true,
     heroArte: { tipo: "sole", testoAnello: "", colore1: "giallo_acceso", colore2: "rosso_corallo", colore3: "viola", simbolo: "✦", foto: "", anello: true },
     titolo1: "Il benessere",
     titolo2: "della canapa,",
     titolo3: "scelto con cura.",
-    testo: "In Piazzale Genova trovi prodotti selezionati a base di canapa e CBD e, soprattutto, qualcuno che ti spiega con calma e onestà cosa stai acquistando.",
-    bottone: "Scrivici su WhatsApp",
-    whatsapp: "393493129430",
-    messaggio: "Ciao Oro Verde! Vorrei un'informazione",
-    gruppoLink: "",
-    gruppoTesto: "Chiedi",
+    testo: "A Parma trovi prodotti selezionati a base di canapa e CBD e, soprattutto, qualcuno che ti spiega con calma e onestà cosa stai acquistando.",
+    telegram: "",
+    instagram: "",
+    testoTelegram: "Scrivici su Telegram",
+    testoInstagram: "Seguici su Instagram",
+    gruppoTesto: "Chiedi su Telegram",
     avviso18: true,
     notaLegale: "Vendita riservata ai maggiorenni. I prodotti non sono medicinali.",
-    scrittaFinale1: "Oro",
-    scrittaFinale2: "Verde"
+    scrittaFinale1: "Famille",
+    scrittaFinale2: "Frero"
   },
   prodottiSezione: {
     visibile: true,
@@ -278,10 +278,10 @@ window.OV_DEFAULT = {
     { id: "p16", icona: "liquido",   nome: "Booster CBD neutro",          descrizione: "Base neutra da aggiungere al tuo liquido preferito.", foto: "", esaurito: false, visibile: true }
   ],
   negozio: {
-    indirizzo: "Piazzale Genova 3, 29122 Piacenza (PC)",
-    telefono: "349 312 9430",
-    email: "oroverdehemp@libero.it",
-    facebook: "https://www.facebook.com/OroVerdeHemp/",
+    indirizzo: "",
+    telefono: "",
+    email: "",
+    facebook: "",
     instagram: "",
     orari: [
       { giorno: "Lunedì",    fasce: "10:30-13:00, 16:30-19:30" },
@@ -543,9 +543,9 @@ $$('.tab').forEach(function(t){t.onclick=function(){tab=t.dataset.tab;scrollTo(0
 
 function vGenerale(v){
   var g=C.generale;
-  v.appendChild(el('<div class="intro"><h2>Generale</h2><p>Testi della prima schermata, nome del negozio e WhatsApp.</p></div>'));
+  v.appendChild(el('<div class="intro"><h2>Generale</h2><p>Testi della prima schermata, nome del negozio, Telegram e Instagram.</p></div>'));
   var b1=box('Nome e logo');var gr=el('<div class="grid2"></div>');
-  gr.appendChild(campo(g,'nome','Nome del negozio'));gr.appendChild(campo(g,'sottotitolo','Sottotitolo sotto il nome'));b1.appendChild(gr);
+  gr.appendChild(campo(g,'nome','Nome del negozio','text','Es. Famille Frero. Compare in alto a sinistra, nel titolo della scheda del browser e nell’anello che gira.'));gr.appendChild(campo(g,'sottotitolo','Sottotitolo sotto il nome','text','Es. Parma'));b1.appendChild(gr);
   var lg=campoFoto(g,'logo','Logo (meglio PNG con sfondo trasparente)');lg.querySelector('.thumb').style.backgroundSize='contain';lg.querySelector('.thumb').style.backgroundColor='var(--verde)';
   if(!g.logo)lg.querySelector('.thumb').textContent='Foglia predefinita';
   b1.appendChild(lg);
@@ -566,17 +566,17 @@ function vGenerale(v){
     if(A.tipo!=='foto')ba.appendChild(campo(A,'simbolo','Simbolo al centro','text','Es. ✦ ✿ ☘ ★ oppure lascia vuoto.'));
   }
   v.appendChild(ba);
-  var b3=box('WhatsApp');
-  b3.appendChild(campo(g,'whatsapp','Numero WhatsApp','tel','Con il prefisso internazionale, senza + né spazi. Es. 393493129430'));
-  b3.appendChild(campo(g,'messaggio','Messaggio già scritto quando il cliente apre la chat'));v.appendChild(b3);
-  var bg=box('Gruppo');
-  bg.appendChild(el('<div class="help" style="font-size:.8rem;color:var(--muted);margin-bottom:1rem">Se inserisci il link di un gruppo (Instagram, WhatsApp o Telegram), i pulsanti dei prodotti portano al gruppo invece che alla chat. Lascia vuoto per usare la chat WhatsApp.</div>'));
-  bg.appendChild(campo(g,'gruppoLink','Link del gruppo','url','Es. il link d’invito del gruppo o canale Instagram (https://ig.me/… o https://www.instagram.com/…)'));
-  bg.appendChild(campo(g,'gruppoTesto','Testo dei pulsanti del gruppo'));v.appendChild(bg);
+  var b3=box('Telegram e Instagram');
+  b3.appendChild(el('<div class="help" style="font-size:.8rem;color:var(--muted);margin-bottom:1rem">Nella prima schermata compaiono due pulsanti, uno per Telegram e uno per Instagram. Ogni prodotto può avere il suo link Telegram (lo imposti nella scheda del prodotto); se è vuoto, usa questo link generale. Se un link è vuoto, il suo pulsante non viene mostrato.</div>'));
+  b3.appendChild(campo(g,'telegram','Link Telegram','text','Il link del canale, gruppo o profilo. Es. https://t.me/famillefrero oppure @famillefrero'));
+  b3.appendChild(campo(g,'testoTelegram','Testo del pulsante Telegram'));
+  b3.appendChild(campo(g,'instagram','Link Instagram','text','Es. https://www.instagram.com/famillefrero oppure @famillefrero'));
+  b3.appendChild(campo(g,'testoInstagram','Testo del pulsante Instagram'));
+  b3.appendChild(campo(g,'gruppoTesto','Testo dei pulsanti dei prodotti'));v.appendChild(b3);
   var b4=box('Altro');
   b4.appendChild(interruttore(g,'avviso18','Mostra l’avviso “Hai almeno 18 anni?” all’apertura'));b4.lastChild.style.marginBottom='1rem';
   b4.appendChild(campo(g,'notaLegale','Nota sotto i prodotti'));
-  var gr2=el('<div class="grid2"></div>');gr2.appendChild(campo(g,'scrittaFinale1','Scritta grande in fondo · parte bianca'));gr2.appendChild(campo(g,'scrittaFinale2','Scritta grande in fondo · parte colorata'));
+  var gr2=el('<div class="grid2"></div>');gr2.appendChild(campo(g,'scrittaFinale1','Scritta grande in fondo · parte bianca','text','Es. Famille'));gr2.appendChild(campo(g,'scrittaFinale2','Scritta grande in fondo · parte colorata','text','Es. Frero. Se lasci vuote tutte e due, viene usato il nome del negozio.'));
   b4.appendChild(gr2);v.appendChild(b4);
   var bc=box('Colori del sito');C.colori=C.colori||copia(window.OV_DEFAULT.colori);
   var T=window.OV_TAVOLOZZA,an=el('<div class="anteprima"></div>');['scuro','accento','titoli','chiaro'].forEach(function(k){var x=document.createElement('span');x.style.background=(T[C.colori[k]]||{}).hex;an.appendChild(x)});
@@ -623,6 +623,7 @@ function vProdotti(v){
     var body=it.querySelector('.item-b');
     var n=campo(p,'nome','Nome');n._inp._dopo=testa;body.appendChild(n);
     body.appendChild(campo(p,'descrizione','Descrizione breve','textarea'));
+    body.appendChild(campo(p,'link','Link Telegram di questo prodotto','text','Es. il link al post del prodotto nel canale (https://t.me/famillefrero/123). Se lo lasci vuoto, il pulsante usa il link Telegram generale.'));
     body.appendChild(campoFoto(p,'foto','Foto del prodotto'));
     body.appendChild(scelta(p,'icona','Icona mostrata se manca la foto',ICONE));
     body.appendChild(coloreScheda(p,i));
@@ -682,10 +683,10 @@ function vSezioni(v){
 // ================= STATISTICHE =================
 var STAT={giorni:30,cache:{}};
 function datiFinti(n){
-  var out=[],nomi=(C.prodotti||[]).map(function(p){return p.nome}),fonti=['Google','Diretto','Instagram','Facebook','WhatsApp'];
+  var out=[],nomi=(C.prodotti||[]).map(function(p){return p.nome}),fonti=['Google','Diretto','Instagram','Facebook','Telegram'];
   for(var i=n-1;i>=0;i--){
     var d=new Date(Date.now()-i*864e5),dow=d.getDay(),base=dow===0?6:dow===6?22:14,v=Math.round(base+Math.random()*10),m=Math.round(v*.72);
-    var g={giorno:d.toISOString().slice(0,10),visite:v,mobile:m,desktop:v-m,waHero:Math.round(v*.05),waFisso:Math.round(v*.04),waProdotti:0,prodotti:{},fonti:{},ore:{}};
+    var g={giorno:d.toISOString().slice(0,10),visite:v,mobile:m,desktop:v-m,tgHero:Math.round(v*.05),igHero:Math.round(v*.04),waProdotti:0,prodotti:{},fonti:{},ore:{}};
     nomi.forEach(function(nm,k){var c=Math.random()<(.5/(k+1))+.08?Math.ceil(Math.random()*3/(1+k*.25)):0;if(c){g.prodotti[nm]=c;g.waProdotti+=c}});
     fonti.forEach(function(f,k){g.fonti[f]=Math.round(v*[.38,.27,.18,.11,.06][k])});
     [10,11,12,16,17,18,19].forEach(function(h){g.ore[('0'+h).slice(-2)]=Math.round(v/7+Math.random()*2)});
@@ -712,24 +713,24 @@ function grafico(G){
   return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><text x="0" y="12" font-size="11" fill="#66746b">'+max+'</text><line x1="'+pad+'" x2="'+W+'" y1="'+(H-pad)+'" y2="'+(H-pad)+'" stroke="#e5e0d4"/>'+r+lab+'</svg>';
 }
 function vStatistiche(v){
-  v.appendChild(el('<div class="intro"><h2>Statistiche</h2><p>Visite al sito e richieste su WhatsApp. Dati anonimi, senza cookie.</p></div>'));
+  v.appendChild(el('<div class="intro"><h2>Statistiche</h2><p>Visite al sito e clic su Telegram e Instagram. Dati anonimi, senza cookie.</p></div>'));
   if(DEMO)v.appendChild(el('<div class="demo-note">Modalità prova: questi sono <b>dati di esempio</b>. Con il sito online vedrai i numeri veri.</div>'));
   var per=el('<div class="periodo"></div>');[[7,'7 giorni'],[30,'30 giorni'],[90,'3 mesi'],[365,'1 anno']].forEach(function(o){var b=el('<button>'+o[1]+'</button>');if(STAT.giorni===o[0])b.className='on';b.onclick=function(){STAT.giorni=o[0];disegna()};per.appendChild(b)});
   v.appendChild(per);
   var cont=el('<div><div class="empty">Caricamento…</div></div>');v.appendChild(cont);
   caricaStat(STAT.giorni).then(function(G){
-    var vis=somma(G,'visite'),wp=somma(G,'waProdotti'),wh=somma(G,'waHero')+somma(G,'waFisso'),tot=wp+wh,mob=somma(G,'mobile');
+    var vis=somma(G,'visite'),wp=somma(G,'waProdotti')+somma(G,'tgProdotti'),th=somma(G,'tgHero'),ih=somma(G,'igHero'),wh=somma(G,'waHero')+somma(G,'waFisso'),tot=wp+wh+th+ih,mob=somma(G,'mobile');
     var conv=vis?Math.round(tot/vis*1000)/10:0;
     cont.innerHTML='<div class="kpi">'+
       '<div style="--k:#0f4c5c"><b>'+vis+'</b><small>Visite</small></div>'+
-      '<div style="--k:#25d366"><b>'+tot+'</b><small>Contatti WhatsApp</small></div>'+
+      '<div style="--k:#2aabee"><b>'+tot+'</b><small>Clic su Telegram e Instagram</small></div>'+
       '<div style="--k:#c9a54a"><b>'+String(conv).replace('.',',')+'%</b><small>Contatti rispetto alle visite</small></div>'+
       '<div style="--k:#5e3f94"><b>'+(vis?Math.round(mob/vis*100):0)+'%</b><small>Da telefono</small></div></div>'+
       '<div class="box" style="--bc:#0f4c5c"><h3>Visite al giorno</h3>'+grafico(G)+'<div class="help" style="font-size:.75rem;color:var(--muted);margin-top:.4rem">In arancione i fine settimana.</div></div>'+
-      '<div class="box" style="--bc:#e8822a"><h3>Prodotti più richiesti</h3><p class="help" style="font-size:.8rem;color:var(--muted);margin:-.6rem 0 1rem">Clic su “Chiedi su WhatsApp” di ogni prodotto.</p>'+barre(unisciMappe(G,'prodotti').slice(0,10),'#e8822a','Nessuna richiesta nel periodo.')+'</div>'+
+      '<div class="box" style="--bc:#e8822a"><h3>Prodotti più richiesti</h3><p class="help" style="font-size:.8rem;color:var(--muted);margin:-.6rem 0 1rem">Clic sul pulsante Telegram di ogni prodotto.</p>'+barre(unisciMappe(G,'prodotti').slice(0,10),'#e8822a','Nessuna richiesta nel periodo.')+'</div>'+
       '<div class="split"><div class="box" style="--bc:#5e3f94"><h3>Da dove arrivano</h3>'+barre(unisciMappe(G,'fonti').slice(0,8),'#5e3f94','Nessun dato.')+'</div>'+
       '<div class="box" style="--bc:#c9a54a"><h3>Orari di visita</h3>'+barre(unisciMappe(G,'ore').sort(function(a,b){return a[0]-b[0]}).map(function(x){return [x[0]+':00',x[1]]}).filter(function(x){return x[1]}),'#c9a54a','Nessun dato.')+'</div></div>'+
-      '<div class="box" style="--bc:#25d366"><h3>Dove cliccano WhatsApp</h3>'+barre([['Pulsanti dei prodotti',wp]].filter(function(x){return x[1]}).sort(function(a,b){return b[1]-a[1]}),'#25d366','Nessun contatto nel periodo.')+'</div>';
+      '<div class="box" style="--bc:#2aabee"><h3>Dove cliccano</h3>'+barre([['Telegram · prima schermata',th],['Instagram · prima schermata',ih],['Telegram · prodotti',wp],['WhatsApp (vecchi clic)',wh]].filter(function(x){return x[1]}).sort(function(a,b){return b[1]-a[1]}),'#2aabee','Nessun clic nel periodo.')+'</div>';
     $$('.bars .r i span',cont).forEach(function(sp){var w=sp.style.width;sp.style.width=w});
   }).catch(function(e){cont.innerHTML='<div class="empty">Statistiche non disponibili: '+esc(e.message)+'</div>'});
 }

@@ -14,7 +14,7 @@ const giorno = (d = new Date()) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
 
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|preview|lighthouse|headless/i;
-const vuoto = () => ({ visite: 0, mobile: 0, desktop: 0, waHero: 0, waFisso: 0, waProdotti: 0, prodotti: {}, fonti: {}, ore: {} });
+const vuoto = () => ({ visite: 0, mobile: 0, desktop: 0, waHero: 0, waFisso: 0, waProdotti: 0, tgHero: 0, igHero: 0, tgProdotti: 0, prodotti: {}, fonti: {}, ore: {} });
 
 export default async (req) => {
   const store = getStore({ name: "oroverde-stat", consistency: "strong" });
@@ -38,6 +38,13 @@ export default async (req) => {
       d.ore[ora] = (d.ore[ora] || 0) + 1;
     } else if (e.tipo === "wa_hero") d.waHero++;
     else if (e.tipo === "wa_fisso") d.waFisso++;
+    else if (e.tipo === "tg_hero") d.tgHero = (d.tgHero || 0) + 1;
+    else if (e.tipo === "ig_hero") d.igHero = (d.igHero || 0) + 1;
+    else if (e.tipo === "tg_prodotto" && e.prodotto) {
+      d.tgProdotti = (d.tgProdotti || 0) + 1;
+      const p = testo(e.prodotto);
+      d.prodotti[p] = (d.prodotti[p] || 0) + 1;
+    }
     else if (e.tipo === "wa_prodotto" && e.prodotto) {
       d.waProdotti++;
       const p = testo(e.prodotto);
