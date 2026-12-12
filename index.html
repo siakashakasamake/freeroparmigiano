@@ -377,17 +377,33 @@ footer{background:var(--hero-2);color:rgba(244,238,225,.65);padding:90px 0 30px;
 .pwa.ig:hover{background-position:100% 50%;box-shadow:0 12px 24px -10px rgba(238,42,123,.6)}
 .pwa.tg:hover{background:#1e96d1;box-shadow:0 12px 24px -10px rgba(42,171,238,.7)}
 .wa.tg,.wa.tg::before{background:#2aabee}
+
+/* ===== ELEMENTO DELLA PRIMA SCHERMATA (al posto della foglia) ===== */
+.hero-art{position:absolute;right:max(-4vw,calc((100vw - 1200px)/2 - 60px));top:50%;width:min(52vw,640px);aspect-ratio:1/1;transform:translateY(-50%);will-change:transform;opacity:0;transition:opacity 2s var(--ease) .4s}
+.ready .hero-art{opacity:1}
+.blob{position:absolute;inset:16%;filter:blur(28px);mix-blend-mode:screen;opacity:.85;border-radius:42% 58% 63% 37% / 41% 44% 56% 59%}
+.b1{background:radial-gradient(circle at 30% 30%,#f5c518,#c9a54a 45%,transparent 70%);animation:morph 14s ease-in-out infinite,gira 26s linear infinite}
+.b2{background:radial-gradient(circle at 70% 40%,#ff6f61,#e8822a 40%,transparent 70%);inset:22%;animation:morph 17s ease-in-out infinite reverse,gira 34s linear infinite reverse;opacity:.7}
+.b3{background:radial-gradient(circle at 40% 75%,#5e3f94,#0f4c5c 50%,transparent 72%);inset:12%;animation:morph 20s ease-in-out infinite,gira 40s linear infinite;opacity:.75}
+@keyframes morph{0%,100%{border-radius:42% 58% 63% 37% / 41% 44% 56% 59%}33%{border-radius:63% 37% 38% 62% / 55% 61% 39% 45%}66%{border-radius:36% 64% 52% 48% / 38% 42% 58% 62%}}
+@keyframes gira{to{transform:rotate(360deg)}}
+.ring{position:absolute;inset:0;width:100%;height:100%;color:var(--oro-2);animation:gira 48s linear infinite}
+.ring text{font:600 15px Inter,sans-serif;letter-spacing:4px;text-transform:uppercase;fill:var(--oro-2);opacity:.85}
+.ring2{animation-duration:70s;animation-direction:reverse;opacity:.5}
+.core{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(1.6rem,3vw,2.6rem);color:var(--oro-2);animation:pulsa 4s ease-in-out infinite}
+@keyframes pulsa{50%{transform:scale(1.25);opacity:.6}}
+@media (max-width:960px){.hero-art{width:88vw;right:-30vw;top:19%}.ready .hero-art{opacity:.5}.ring text{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.blob,.ring,.core{animation:none}}
+
+.art-foglia{position:absolute;inset:14%;width:72%;height:72%;color:var(--oro)}
+.art-foglia path{stroke-dasharray:1400;stroke-dashoffset:1400}
+.ready .art-foglia path{animation:draw 3.2s var(--ease) forwards}
+.art-foglia g{transform-origin:100px 190px;animation:sway 9s ease-in-out infinite}
+.art-foto{position:absolute;inset:19%;border-radius:50%;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(var(--acc-rgb),.4),0 30px 80px -20px rgba(0,0,0,.6);animation:respira 8s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.04)}}
 </style>
 </head>
 <body class="lock">
-
-<!-- LOADER -->
-<div class="loader" id="loader" aria-hidden="true">
-  <div>
-    <img class="logo-img load-img" alt="" hidden><svg class="logo-svg" width="86" height="86" viewBox="0 0 64 64" fill="none" style="margin:0 auto"><circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="1.2"/><path d="M32 50V22M32 30c-4-6-11-8-15-7 1 6 7 11 15 11M32 30c4-6 11-8 15-7-1 6-7 11-15 11M32 40c-5-3-11-3-14-1 3 4 9 5 14 3M32 40c5-3 11-3 14-1-3 4-9 5-14 3M32 22c-2-5-1-9 0-12 1 3 2 7 0 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <p><span data-t="nome">Oro Verde</span><small>Hemp Farm</small></p>
-  </div>
-</div>
 
 <div class="progress" id="progress"></div>
 <div class="cursor" id="cursor"></div>
@@ -415,16 +431,15 @@ footer{background:var(--hero-2);color:rgba(244,238,225,.65);padding:90px 0 30px;
     <span><b data-t="nome">Oro Verde</b><small data-t="sottotitolo">Hemp Farm · Piacenza</small></span>
   </a>
   <div class="hero-glow"></div>
-  <svg class="hero-leaf" id="heroLeaf" viewBox="0 0 200 200" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-opacity=".45" stroke-width=".7" stroke-linecap="round">
-    <path d="M100 196V60"/>
-    <path d="M100 120C88 92 70 62 58 50c-2 30 14 58 42 70"/>
-    <path d="M100 120c12-28 30-58 42-70 2 30-14 58-42 70"/>
-    <path d="M100 128C76 110 46 96 28 96c8 24 38 36 72 32"/>
-    <path d="M100 128c24-18 54-32 72-32-8 24-38 36-72 32"/>
-    <path d="M100 136c-20-6-44-6-58 2 12 12 38 12 58-2"/>
-    <path d="M100 136c20-6 44-6 58 2-12 12-38 12-58-2"/>
-    <path d="M100 112c-4-30-2-62 0-92 2 30 4 62 0 92"/>
-  </g></svg>
+  <div class="hero-art" id="heroLeaf" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <svg class="art-foglia" viewBox="0 0 200 200" fill="none" style="display:none"><g stroke="currentColor" stroke-opacity=".55" stroke-width=".7" stroke-linecap="round"><path d="M100 196V60"/><path d="M100 120C88 92 70 62 58 50c-2 30 14 58 42 70"/><path d="M100 120c12-28 30-58 42-70 2 30-14 58-42 70"/><path d="M100 128C76 110 46 96 28 96c8 24 38 36 72 32"/><path d="M100 128c24-18 54-32 72-32-8 24-38 36-72 32"/><path d="M100 136c-20-6-44-6-58 2 12 12 38 12 58-2"/><path d="M100 136c20-6 44-6 58 2-12 12-38 12-58-2"/><path d="M100 112c-4-30-2-62 0-92 2 30 4 62 0 92"/></g></svg>
+    <div class="art-foto" style="display:none"></div>
+    <svg class="ring" viewBox="0 0 400 400"><defs><path id="anello" d="M200 200m-170 0a170 170 0 1 1 340 0a170 170 0 1 1-340 0"/></defs>
+      <text><textPath href="#anello" id="ringText" textLength="1060" lengthAdjust="spacing">Oro Verde · Hemp Farm · Piazzale Genova 3 · Piacenza ·</textPath></text></svg>
+    <svg class="ring ring2" viewBox="0 0 400 400"><circle cx="200" cy="200" r="132" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 7"/></svg>
+    <div class="core">✦</div>
+  </div>
   <div class="wrap hero-content">
     <h1><span class="line"><span data-t="titolo1">Il benessere</span></span><span class="line"><span data-t="titolo2">della canapa,</span></span><span class="line"><span><em data-t="titolo3">scelto con cura.</em></span></span></h1>
     <p class="lead" data-t="testo">In Piazzale Genova trovi prodotti selezionati a base di canapa e CBD e, soprattutto, qualcuno che ti spiega con calma e onestà cosa stai acquistando.</p>
@@ -469,6 +484,7 @@ window.OV_DEFAULT = {
     sottotitolo: "Hemp Farm · Piacenza",
     logo: "",
     logoConNome: true,
+    heroArte: { tipo: "sole", testoAnello: "", colore1: "giallo_acceso", colore2: "rosso_corallo", colore3: "viola", simbolo: "✦", foto: "", anello: true },
     titolo1: "Il benessere",
     titolo2: "della canapa,",
     titolo3: "scelto con cura.",
@@ -626,6 +642,7 @@ function unisci(base,dati){ // completa i dati salvati con eventuali campi nuovi
 
 // ===================== RENDER =====================
 function render(C){
+  var $$=function(q,r){return (r||document).querySelectorAll(q)},$=function(q,r){return (r||document).querySelector(q)};
   var g=C.generale,ps=C.prodottiSezione,n=C.negozio;
   document.title=g.nome+(g.sottotitolo?' · '+g.sottotitolo:'');
   $$('[data-t]').forEach(function(el){el.textContent=g[el.dataset.t]||''});
@@ -633,8 +650,17 @@ function render(C){
   if(g.logo){
     $$('.logo-img').forEach(function(i){i.src=g.logo;i.alt=g.nome;i.hidden=false});
     $$('.logo-svg').forEach(function(sv){sv.style.display='none'});
-    if(g.logoConNome===false){$('.hero-logo > span').style.display='none';$('.hero-logo').classList.add('solo-logo');$('.loader p').style.display='none'}
+    if(g.logoConNome===false){$('.hero-logo > span').style.display='none';$('.hero-logo').classList.add('solo-logo')}
   }
+  // elemento della prima schermata (gestito dal pannello)
+  var A=g.heroArte||{},T=window.OV_TAVOLOZZA,art=$('#heroLeaf');
+  var tipo=A.tipo||'sole';art.style.display=tipo==='nessuno'?'none':'';
+  $$('.blob',art).forEach(function(b,i){b.style.display=tipo==='sole'?'':'none';var c=T[A['colore'+(i+1)]];if(c)b.style.background='radial-gradient(circle at '+['30% 30%','70% 40%','40% 75%'][i]+','+c.hex+',transparent 70%)'});
+  $('.art-foglia',art).style.display=tipo==='foglia'?'':'none';
+  var af=$('.art-foto',art);af.style.display=(tipo==='foto'&&A.foto)?'':'none';if(A.foto)af.style.backgroundImage='url("'+A.foto+'")';
+  $$('.ring',art).forEach(function(r){r.style.display=A.anello===false?'none':''});
+  $('.core',art).textContent=A.simbolo||'';$('.core',art).style.display=(tipo==='foto'&&A.foto)?'none':'';
+  var rt=$('#ringText');if(rt){var ind=(n.indirizzo||'').split(',')[0];rt.textContent=(A.testoAnello&&A.testoAnello.trim())?A.testoAnello.trim()+' ·':[g.nome,(g.sottotitolo||'').split('·')[0].trim(),ind,'Piacenza'].filter(Boolean).join(' · ')+' ·'}
   var GR=(g.gruppoLink||'').trim(),TIPO=/instagram\.com|ig\.me/i.test(GR)?'ig':/t\.me|telegram/i.test(GR)?'tg':(GR?'wa':'');
   var heroWa=GR||waLink(g.whatsapp,g.messaggio);
 
@@ -714,10 +740,7 @@ function anima(C){
   var gate=$('#gate'),ok=!C.generale.avviso18;
   try{if(sessionStorage.getItem('ov18')==='1')ok=true}catch(e){}
   function start(){document.body.classList.remove('lock');document.body.classList.add('ready')}
-  setTimeout(function(){
-    $('#loader').classList.add('out');
-    setTimeout(function(){ if(ok){start()} else {gate.classList.add('show')} },reduce?0:500);
-  },reduce?0:1200);
+  if(ok){start()} else {gate.classList.add('show')}
   $('#gateYes').onclick=function(){try{sessionStorage.setItem('ov18','1')}catch(e){}gate.classList.remove('show');start()};
   $('#gateNo').onclick=function(){gate.querySelector('p').textContent='Ci dispiace, il sito è riservato ai maggiorenni.';this.remove()};
 
@@ -725,7 +748,7 @@ function anima(C){
   function onScroll(){
     var y=scrollY,h=innerHeight,doc=document.documentElement.scrollHeight-h;
     prog.style.transform='scaleX('+(doc>0?y/doc:0)+')';
-    if(!reduce&&y<h)leaf.style.transform='translateY(calc(-50% + '+(y*.25)+'px)) rotate('+(y*.02)+'deg)';
+    if(!reduce&&y<h)leaf.style.transform='translateY(calc(-50% + '+(y*.25)+'px)) scale('+(1+y*.0003)+')';
   }
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
